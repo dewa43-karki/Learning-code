@@ -194,6 +194,21 @@ def show_result(df, cash):
     print("=" * 60)
 
 
+def show_best_worst(df, history):
+    changes = {}
+    for name in df.index:
+        start = history[name][0]
+        end = history[name][-1]
+        changes[name] = end / start - 1
+
+    best = max(changes, key=changes.get)
+    worst = min(changes, key=changes.get)
+
+    print()
+    print(f"Best stock over the game:  {best} ({changes[best]:+.0%})")
+    print(f"Worst stock over the game: {worst} ({changes[worst]:+.0%})")
+
+
 GREEN = "\033[92m"
 RED = "\033[91m"
 RESET = "\033[0m"
@@ -271,8 +286,11 @@ def main():
             break
 
     show_result(df, cash)
+    show_best_worst(df, history)
     print("Have a nice day, Tataaa")
 
 
 if __name__ == "__main__":
     main()
+
+    
